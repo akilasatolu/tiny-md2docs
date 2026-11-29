@@ -53,6 +53,7 @@ let index = null;
 let loading = null;
 let timer = 0;
 let active = -1;
+let turn = 0;
 const lang = document.documentElement.lang || undefined;
 
 function load() {
@@ -72,12 +73,27 @@ loading = null;
 return loading;
 }
 
+function open() {
+list.hidden = false;
+input.setAttribute('aria-expanded', 'true');
+}
+
+function message(text = '…') {
+active = -1;
+input.removeAttribute('aria-activedescendant');
+list.innerHTML = '<li class="tm2d-search__empty" aria-hidden="true">' + esc(text) + '</li>';
+status.textContent = text;
+open();
+}
+
 function close() {
+turn++;
 list.hidden = true;
 list.innerHTML = '';
 active = -1;
 input.setAttribute('aria-expanded', 'false');
 input.removeAttribute('aria-activedescendant');
+status.textContent = '';
 }
 
 function select(n) {
@@ -90,20 +106,24 @@ opts[active].scrollIntoView({ block: 'nearest' });
 }
 
 async function run() {
+const n = ++turn;
 const q = input.value.trim();
 if (!q) {
 close();
-status.textContent = '';
 return;
 }
+if (!index) message(root.dataset.textLoading);
 await load();
-if (!index || input.value.trim() !== q) return;
+if (n !== turn || input.value.trim() !== q) return;
+if (!index) {
+message(root.dataset.textError);
+return;
+}
 const results = index.search(q, { lang, limit: 10 });
 active = -1;
 input.removeAttribute('aria-activedescendant');
 if (!results.length) {
-list.innerHTML = '<li class="tm2d-search__empty" aria-hidden="true">' + esc(root.dataset.textNone) + '</li>';
-status.textContent = root.dataset.textNone;
+message(root.dataset.textNone);
 } else {
 list.innerHTML = results
 .map((r, i) => {
@@ -129,8 +149,7 @@ return (
 .join('');
 status.textContent = root.dataset.textCount.replace('{n}', results.length);
 }
-list.hidden = false;
-input.setAttribute('aria-expanded', 'true');
+open();
 if (results.length) select(0);
 }
 
@@ -140,7 +159,6 @@ clear.addEventListener('click', () => {
 clearTimeout(timer);
 input.value = '';
 close();
-status.textContent = '';
 input.focus();
 });
 }
@@ -158,7 +176,14 @@ close();
 root.addEventListener('focusout', (e) => {
 if (e.relatedTarget && !root.contains(e.relatedTarget)) close();
 });
-input.addEventListener('focus', load);
+const reopen = () => {
+if (list.hidden && input.value.trim()) run();
+};
+input.addEventListener('focus', () => {
+load();
+reopen();
+});
+input.addEventListener('click', reopen);
 input.addEventListener('input', () => {
 clearTimeout(timer);
 timer = setTimeout(run, 100);
@@ -166,7 +191,10 @@ timer = setTimeout(run, 100);
 input.addEventListener('keydown', (e) => {
 if (e.isComposing || e.keyCode === 229) return;
 if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-if (list.hidden) return;
+if (list.hidden) {
+reopen();
+return;
+}
 e.preventDefault();
 select(active + (e.key === 'ArrowDown' ? 1 : -1));
 } else if (e.key === 'Enter') {
@@ -183,7 +211,9 @@ close();
 }
 });
 document.addEventListener('click', (e) => {
-if (!root.contains(e.target)) close();
+if (root.contains(e.target)) return;
+close();
+if (input.offsetParent && e.target.closest('[data-tm2d-search-open]')) reopen();
 });
 document.addEventListener('keydown', (e) => {
 if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;

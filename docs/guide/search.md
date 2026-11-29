@@ -9,6 +9,9 @@ The search box in the header searches the pages of the site. It does not use an 
 - When results appear, the first page is selected (colored). Use the ↑ and ↓ keys to change the selection, and Enter to open the selected page. Esc closes the results.
 - With the Tab key, you can move to the × at the right end of the search box, then to each result page. Press Enter on a result page to open it, and Esc to go back to the search box.
 - While you type, the × at the right end of the search box clears the input.
+- Closed results come back when you select the search box again (click or tap it, or move to it) or press ↓ in it.
+- On the first search, "Searching…" is shown until loading finishes. If the list of pages cannot be loaded, "Search is not available" is shown; it retries when you type again, or close the message and select the search box again.
+- On phones and tablets, the page behind does not scroll while the results are open. Tap outside the results to close them.
 
 ## Supported languages
 

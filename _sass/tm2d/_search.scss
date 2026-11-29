@@ -108,6 +108,7 @@
   z-index: 30;
   max-height: 70vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 6px;
   list-style: none;
@@ -135,6 +136,13 @@
     background: none;
     color: var(--tm2d-accent);
     font-weight: 700;
+  }
+}
+
+// Phones and tablets: the page stays still while the results are open.
+@media (max-width: $tm2d-narrow), (hover: none) {
+  html:has(.tm2d-search__results:not([hidden])) {
+    overflow: hidden;
   }
 }
 

@@ -100,7 +100,13 @@
 
 // Narrow screens: the sidebar becomes a drawer opened by the menu button.
 @media (max-width: $tm2d-narrow) {
+  // The page stays still while the drawer is open.
+  html:has(.tm2d-sidebar.is-open) {
+    overflow: hidden;
+  }
+
   .tm2d-sidebar {
+    overscroll-behavior: contain;
     position: fixed;
     top: 0;
     bottom: 0;
