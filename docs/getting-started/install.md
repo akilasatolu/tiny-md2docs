@@ -10,6 +10,8 @@ remote_theme: akilasatolu/tiny-md2docs@v0
 
 `@v0` picks up new versions automatically at the next build. To fix the version, write the version name after `@`.
 
+If the site is not in English, also write the language of the pages as `lang` (for example, `lang: ja` for Japanese). If you omit it, it is `en`. For details, see [Configuration](../guide/config.md).
+
 > **Note** With only this setting, the original `.md` files are published along with the HTML pages. If you do not want that, see "Do not publish the original .md files" in [Configuration](../guide/config.md).
 {: .note }
 

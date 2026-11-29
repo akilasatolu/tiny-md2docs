@@ -19,7 +19,9 @@ If you put `docs/_data/nav.yml`, the pages are listed in that order and with tho
 
 - An item without `url` becomes a group, and it gathers the items in `children`.
 - You can make groups inside `children` too. In `nav.yml`, you can nest up to 48 levels (the build fails at 49 or more).
-- Write `url` as a path from the site root, ending in `.html`. The top page is `/`.
+- Write `url` as a path from the site root: start it with `/` and end it in `.html`. The top page is `/`. Without the leading `/`, the link opens, but the current page is not highlighted and the previous and next links do not appear. No warning appears.
+- Always write `title` on an item with `url`. Without it, the item has no name and cannot be seen in the sidebar.
+- `url` is for pages of this site. Links to other sites are not supported: the previous and next links would also lead to them.
 - A `url` that ends in `.md` or points to a page that does not exist is a broken link, and no warning appears.
 
 ## Order automatically from folders

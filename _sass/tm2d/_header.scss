@@ -208,7 +208,7 @@ $tm2d-search-panel-height: 57px;
     overflow-anchor: none;
   }
 
-  .tm2d-header.is-search-open ~ .tm2d-shell .tm2d-content [id] {
+  .tm2d-header.is-search-open ~ .tm2d-shell .tm2d-main * {
     scroll-margin-top: $tm2d-header-height + $tm2d-search-panel-height + 16px;
   }
 

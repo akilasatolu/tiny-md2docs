@@ -54,7 +54,7 @@ favicon: /assets/images/favicon.svg
 - title: 사이트 이름. 생략하면 저장소 이름이나 계정 이름입니다.
 - description: 사이트 설명. 생략하면 저장소 설명입니다.
 - image: SNS에 공유할 때 쓰는 이미지의 기본값.
-- lang: 언어 폴더에 없는 페이지의 언어. 생략하면 en입니다.
+- lang: 언어 폴더에 없는 페이지의 언어. 생략하면 en입니다. 영어가 아닌 사이트에서는 반드시 씁니다(예: ko).
 - logo: 헤더 로고 이미지 경로(사이트 루트부터. /repo는 붙이지 않음).
 - favicon: 파비콘 경로(위와 같음).
 - optional_front_matter: remove_originals: true로 하면 원본 .md 파일을 공개하지 않습니다. enabled: false로 하면 front matter가 없는 Markdown은 페이지가 되지 않습니다.
@@ -84,7 +84,8 @@ docs/_data/nav.yml이 있으면 그 순서와 이름으로 나열됩니다.
 ```
 
 - url이 없는 항목은 그룹이며 children을 묶습니다.
-- url은 사이트 루트부터의 경로이고 끝은 .html, 첫 페이지는 /입니다.
+- url은 사이트 루트부터의 경로이고 앞은 /, 끝은 .html, 첫 페이지는 /입니다. 이 사이트의 페이지만 쓰고 외부 사이트는 쓰지 않습니다.
+- url이 있는 항목에는 반드시 title을 씁니다.
 - 중첩은 48단계까지입니다.
 
 nav.yml이 없으면 폴더 구조로 자동 정렬됩니다. 폴더가 그룹이 되고, 그룹 이름은 그 폴더 index.md(없으면 README.md)의 맨 앞 제목(둘 다 없으면 폴더 이름)입니다. 순서는 파일 경로 순이고, 각 폴더에서는 index.md(없으면 README.md)가 먼저입니다. 순서를 바꾸거나 페이지를 내지 않으려면 nav.yml을 씁니다.

@@ -23,6 +23,8 @@ GitHub Pages で使う、小さな Jekyll のドキュメントテーマです�
    remote_theme: akilasatolu/tiny-md2docs@v0
    ```
 
+   英語以外の言語のサイトでは、ページの言語も `lang` で書きます(日本語なら `lang: ja`)。省略すると `en` です。
+
 2. `docs/` に Markdown のファイルを置きます。トップページの `docs/index.md` は必ず作ります。
 3. リポジトリの Settings → Pages で、ブランチの `/docs` フォルダを公開元にします。
 
@@ -32,7 +34,7 @@ GitHub Pages で使う、小さな Jekyll のドキュメントテーマです�
 `@v0` は、新しい版が次のビルドから自動で反映されます。版を固定するときは、`@` のあとに版の名前を書きます。版の一覧は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ```yaml
-remote_theme: akilasatolu/tiny-md2docs@v0.5.2
+remote_theme: akilasatolu/tiny-md2docs@v0.5.3
 ```
 
 ## 設定
@@ -83,11 +85,11 @@ favicon: /assets/images/favicon.svg
 
 | ファイル | gzip |
 | --- | --- |
-| style.css | 4459 バイト |
-| tm2d.js | 1547 バイト |
+| style.css | 4407 バイト |
+| tm2d.js | 1568 バイト |
 | search-core.js | 2015 バイト |
 | search-ui.js | 2324 バイト |
-| 合計 | 10345 バイト |
+| 合計 | 10314 バイト |
 
 ## 開発
 
@@ -103,8 +105,8 @@ script/size.sh            # サイズを測る
 版を出すときは、`CHANGELOG.md` と版の表記を直して commit し、版のタグを付けて、`v0` ブランチも同じ commit に進めます。
 
 ```bash
-git tag -a v0.5.2 -m v0.5.2
-git push --atomic origin main v0.5.2 main:v0
+git tag -a v0.5.3 -m v0.5.3
+git push --atomic origin main v0.5.3 main:v0
 ```
 
 ## ライセンス

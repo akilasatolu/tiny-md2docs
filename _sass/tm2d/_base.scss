@@ -31,20 +31,9 @@ img {
   height: auto;
 }
 
-// Skip link: visible only while focused.
-.tm2d-skip {
-  position: absolute;
-  left: 8px;
-  top: -48px;
-  z-index: 10;
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: var(--tm2d-accent);
-  color: var(--tm2d-bg);
-
-  &:focus {
-    top: 8px;
-  }
+// Keep anchored headings and focused elements clear of the sticky header.
+.tm2d-main * {
+  scroll-margin-top: $tm2d-header-height + 16px;
 }
 
 // Body typography
@@ -61,11 +50,6 @@ img {
     font-family: var(--tm2d-font-heading);
     font-weight: 700;
     line-height: 1.4;
-  }
-
-  // Keep anchored headings clear of the sticky header.
-  [id] {
-    scroll-margin-top: $tm2d-header-height + 16px;
   }
 
   h1 {

@@ -129,6 +129,7 @@ var a = d.createElement('a');
 a.className = 'tm2d-heading-link';
 a.href = '#' + h.id;
 a.setAttribute('aria-label', linkLabel + ': ' + h.textContent);
+if (!h.querySelector('img') && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent);
 h.appendChild(a);
 });
 }

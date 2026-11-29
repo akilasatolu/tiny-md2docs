@@ -54,7 +54,7 @@ Top-level settings:
 - title: the site name. If omitted, the repository name or the account name.
 - description: the description of the site. If omitted, the description of the repository.
 - image: the default image used when a page is shared on social media.
-- lang: the language of pages that are not in a language folder. If omitted, en.
+- lang: the language of pages that are not in a language folder. If omitted, en. For a site that is not in English, always write it (for example, ja).
 - logo: the path of the logo image in the header (from the site root; do not add /repo).
 - favicon: the path of the favicon (same as above).
 - optional_front_matter: remove_originals: true stops publishing the original .md files. With enabled: false, Markdown without front matter does not become a page.
@@ -84,7 +84,8 @@ If docs/_data/nav.yml exists, the sidebar follows its order and names.
 ```
 
 - An item without url is a group that holds its children.
-- url is a path from the site root, ending in .html. The top page is /.
+- url is a path from the site root, starting with / and ending in .html. The top page is /. Use only pages of this site, not other sites.
+- Write title on every item that has url.
 - Nesting can be up to 48 levels.
 
 Without nav.yml, the sidebar is built from the folder structure. Folders become groups, and the group name is the heading at the top of the folder's index.md or else README.md (or else the folder name). The order is the file path, with index.md or else README.md first in each folder. To change the order or leave pages out, use nav.yml.
