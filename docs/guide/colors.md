@@ -49,6 +49,8 @@ The dark mode colors are kept in variables with different names (such as `--tm2d
 }
 ```
 
+`--tm2d-link` has no dark mode variable. If you change it, dark mode uses the same color. To use different link colors in light and dark mode, leave `--tm2d-link` as it is and change `--tm2d-accent` and `--tm2d-dark-accent` as in the example above. The accent color is also used for the current page highlight, focus outlines, and so on.
+
 ## Switch dark mode
 
 The theme follows the OS setting. A toggle button appears in the header and remembers the choice.

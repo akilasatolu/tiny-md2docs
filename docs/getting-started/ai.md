@@ -53,7 +53,7 @@ Top-level settings:
 - remote_theme: the theme. Add @ followed by a branch, tag, or commit to pin a version.
 - title: the site name. If omitted, the repository name or the account name.
 - description: the description of the site. If omitted, the description of the repository.
-- image: the default image used when a page is shared on social media.
+- image: the image used when a page is shared on social media. All pages share it.
 - lang: the language of pages that are not in a language folder. If omitted, en. For a site that is not in English, always write it (for example, ja).
 - logo: the path of the logo image in the header (from the site root; do not add /repo).
 - favicon: the path of the favicon (same as above).
