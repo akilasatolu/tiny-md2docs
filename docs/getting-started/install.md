@@ -30,6 +30,9 @@ To show `{% raw %}{{ }}{% endraw %}` or `{% raw %}{% %}{% endraw %}` in a page, 
 2. Under "Build and deployment", set "Source" to "Deploy from a branch".
 3. For "Branch", choose the branch to publish and the `/docs` folder, then press "Save".
 
+> **Who can see the site** The published site is visible to everyone, even when the repository is private. On GitHub Free, GitHub Pages works with public repositories, and a private repository needs a plan such as GitHub Pro or Team. To limit the site to your organization, you need GitHub Enterprise Cloud and [private publishing](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site).
+{: .warning }
+
 After a few minutes, the site is published. To publish from the repository root or with GitHub Actions, see [Publishing](publish.md).
 
 To have an AI write the pages, copy [Information for AI](ai.md).

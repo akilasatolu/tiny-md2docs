@@ -30,6 +30,9 @@ remote_theme: akilasatolu/tiny-md2docs@v0
 2. 'Build and deployment'의 'Source'(공개 원본)에서 'Deploy from a branch'를 선택합니다.
 3. 'Branch'에서 공개할 브랜치와 `/docs` 폴더를 선택하고 'Save'를 누릅니다.
 
+> **사이트를 볼 수 있는 사람** 비공개 리포지토리에서 공개해도 사이트는 누구나 볼 수 있습니다. GitHub Free에서 GitHub Pages는 공개 리포지토리에서 쓸 수 있고, 비공개 리포지토리에는 GitHub Pro나 Team 등의 요금제가 필요합니다. 사내에만 보여 주려면 GitHub Enterprise Cloud의 [비공개 게시](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)가 필요합니다.
+{: .warning }
+
 몇 분 지나면 사이트가 공개됩니다. 리포지토리의 루트나 GitHub Actions로 공개하는 방법은 [공개 방법](publish.md)을 보세요.
 
 AI에게 페이지를 만들게 할 때는 [AI에게 전달할 정보](ai.md)를 복사해 쓸 수 있습니다.

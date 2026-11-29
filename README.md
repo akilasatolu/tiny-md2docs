@@ -1,114 +1,74 @@
-# tiny-md2docs(tm2d)
+# tiny-md2docs (tm2d)
 
-GitHub Pages で使う、小さな Jekyll のドキュメントテーマです。Markdown を `docs/` に置くだけで、サイドバーと検索のあるドキュメントサイトになります。
+English | [日本語](README.ja.md)
 
-- 導入は `docs/_config.yml` の1行だけです。ほかに用意するものはありません。
-- GitHub Pages の標準のビルドだけで動きます。ワークフロー、npm、プラグインの追加は要りません。
-- 日本語の検索ができます(外部のサービスは使いません)。
-- ダークモード、目次、コードのコピー、多言語に対応しています。
-- `head-custom.html` などで拡張できます([テーマを拡張する](https://akilasatolu.github.io/tiny-md2docs/ja/guide/jekyll.html))。
-- サイドバーの階層は深くできます(`nav.yml` の入れ子は48段まで)。本文の折りたたみ(`<details>`)も使えます。
-- 印刷に対応しています。
-- CSS と JS は、合わせて gzip で 11 KB 以下です。
+Markdown and one line of config make a docs site. A small Jekyll theme for GitHub Pages.
 
-社内のドキュメントを手早く公開したいチームや、ドキュメントの公開に時間をかけたくない個人・OSS・ライブラリの開発者に向いています。
+**Demo: [https://akilasatolu.github.io/tiny-md2docs/](https://akilasatolu.github.io/tiny-md2docs/)** (built with this theme)
 
-ドキュメント: https://akilasatolu.github.io/tiny-md2docs/ja/
+![A page made with tm2d](docs/assets/images/screenshot.png)
 
-## 導入
+## Getting started
 
-1. `docs/_config.yml` に次の1行を書きます。
+1. Write this one line in `docs/_config.yml`.
 
    ```yaml
    remote_theme: akilasatolu/tiny-md2docs@v0
    ```
 
-   英語以外の言語のサイトでは、ページの言語も `lang` で書きます(日本語なら `lang: ja`)。省略すると `en` です。
+   For a site that is not in English, also write the language of the pages as `lang` (for example, `lang: ja`). If you omit it, it is `en`.
 
-2. `docs/` に Markdown のファイルを置きます。トップページの `docs/index.md` は必ず作ります。
-3. リポジトリの Settings → Pages で、ブランチの `/docs` フォルダを公開元にします。
+2. Put Markdown files in `docs/`. The top page, `docs/index.md`, is required.
+3. In the repository, open Settings → Pages and publish the `/docs` folder of a branch.
 
 > [!NOTE]
-> この設定だけだと、HTML のページと一緒に、元の `.md` ファイルも公開されます。公開したくないときは、[設定](https://akilasatolu.github.io/tiny-md2docs/ja/guide/config.html)を見てください。リポジトリのルートや GitHub Actions で公開する方法は、[公開の方法](https://akilasatolu.github.io/tiny-md2docs/ja/getting-started/publish.html)にあります。
+> With only this setting, the original `.md` files are published along with the HTML pages. If you do not want that, see [Configuration](https://akilasatolu.github.io/tiny-md2docs/guide/config.html). To publish from the repository root or with GitHub Actions, see [Publishing](https://akilasatolu.github.io/tiny-md2docs/getting-started/publish.html).
 
-`@v0` は、新しい版が次のビルドから自動で反映されます。版を固定するときは、`@` のあとに版の名前を書きます。版の一覧は [CHANGELOG.md](CHANGELOG.md) にあります。
+`@v0` picks up new versions automatically at the next build. To fix the version, write the version name after `@`. Versions are listed in [CHANGELOG.md](CHANGELOG.md) (in Japanese).
 
 ```yaml
 remote_theme: akilasatolu/tiny-md2docs@v0.6.0
 ```
 
-## 設定
+## Features
 
-ロゴとファビコンは、`docs/_config.yml` の直下に書きます。どちらも省略できます。
+- A sidebar built from your folders (ordered with `nav.yml` if you like)
+- Search, including Japanese, Chinese, and Korean, with no external service
+- Table of contents, previous and next links, dark mode, syntax highlighting, and a copy button for code
+- GitHub alerts, multiple languages, layouts for phones, and printing
+- Colors and fonts changed with CSS variables, and [extensions](https://akilasatolu.github.io/tiny-md2docs/guide/jekyll.html) such as `head-custom.html`
+- Runs on the standard GitHub Pages build. No workflow, npm, or extra plugins are needed
+- CSS and JS are 11 KB or less in total (gzip)
 
-```yaml
-logo: /assets/images/logo.svg
-favicon: /assets/images/favicon.svg
-```
+## Who it is for, and conditions
 
-ボタンや検索窓などの画面の文言は、英語です。ダークモードは OS の設定に合わせ、ヘッダーのボタンで切り替えられます。
+For individuals, open-source, and library developers who want to publish docs from a public repository quickly, and for teams that want to put internal documentation together quickly.
 
-`_config.yml` の直下に書く設定は、[リファレンス](https://akilasatolu.github.io/tiny-md2docs/ja/reference/site-config.html)にまとめています。
+- On GitHub Free, GitHub Pages works with public repositories. A private repository needs a plan such as GitHub Pro or Team
+- The published site is visible to everyone, even when the repository is private. To limit it to your organization, you need GitHub Enterprise Cloud and [private publishing](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)
+- The on-screen text is in English only
+- The "Powered by tiny-md2docs" footer on every page cannot be removed
 
-サイドバーの並びは `docs/_data/nav.yml` で決められます。なければフォルダから自動で並べます。詳しくは[ドキュメント](https://akilasatolu.github.io/tiny-md2docs/ja/guide/sidebar.html)を見てください。
+## Configuration and colors
 
-本文で使える書き方は、[表示の一覧](https://akilasatolu.github.io/tiny-md2docs/ja/guide/elements.html)に見本があります。
+For the logo, favicon, sidebar order, and colors, see the documentation.
 
-## 色の変え方
+- [Configuration](https://akilasatolu.github.io/tiny-md2docs/guide/config.html) and [reference](https://akilasatolu.github.io/tiny-md2docs/reference/site-config.html)
+- [Sidebar](https://akilasatolu.github.io/tiny-md2docs/guide/sidebar.html)
+- [Colors and dark mode](https://akilasatolu.github.io/tiny-md2docs/guide/colors.html)
+- [Markdown examples](https://akilasatolu.github.io/tiny-md2docs/guide/elements.html)
 
-`docs/assets/css/style.scss` を作り、CSS 変数を上書きします。
-
-```scss
----
----
-
-@import "tm2d";
-
-:root {
-  --tm2d-accent: #0a7d5a;
-}
-```
-
-文字と幅も CSS 変数で変えられます。使える変数は[色とダークモード](https://akilasatolu.github.io/tiny-md2docs/ja/guide/colors.html)にあります。
-
-## フッター
-
-すべてのページの下に「Powered by tiny-md2docs」と、tiny-md2docs のドキュメントサイトへのリンクを表示します。消す設定はありません。文言はどの言語のページでも英語のままです。
-
-## 404 ページ
-
-テーマが `/404.html` を用意するので、自分で置く必要はありません。
-
-## サイズ
-
-`script/size.sh` で、本番と同じ設定でビルドした CSS と JS を gzip で測ります。
-
-| ファイル | gzip |
-| --- | --- |
-| style.css | 4421 バイト |
-| tm2d.js | 1627 バイト |
-| search-core.js | 1561 バイト |
-| search-ui.js | 2324 バイト |
-| 合計 | 9933 バイト |
-
-## 開発
+## Development
 
 ```bash
 bundle install
-script/preview.sh serve   # http://localhost:4000 で確認する
-npm test                  # 検索のテスト
-script/size.sh            # サイズを測る
+script/preview.sh serve   # check at http://localhost:4000
+npm test                  # search tests
+script/size.sh            # measure the size
 ```
 
-`assets/js` のファイルは、容量を減らすため、コメントの行と行頭の字下げを置きません。
+Release steps and the size of each file are in [README.ja.md](README.ja.md) (in Japanese).
 
-版を出すときは、`CHANGELOG.md` と版の表記を直して commit し、版のタグを付けて、`v0` ブランチも同じ commit に進めます。
-
-```bash
-git tag -a v0.6.0 -m v0.6.0
-git push --atomic origin main v0.6.0 main:v0
-```
-
-## ライセンス
+## License
 
 MIT

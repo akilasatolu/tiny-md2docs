@@ -1,7 +1,8 @@
 remote_theme: akilasatolu/tiny-md2docs
 title: tm2d
-description: A small documentation theme. Just put Markdown in docs/
+description: Turn Markdown into a documentation site on GitHub Pages with one line of config. Sidebar and search included.
 lang: en
 optional_front_matter:
   remove_originals: true
 favicon: /assets/images/tm2d-mark.svg
+image: /assets/images/screenshot.png

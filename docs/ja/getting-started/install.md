@@ -30,6 +30,9 @@ remote_theme: akilasatolu/tiny-md2docs@v0
 2. 「Build and deployment」の「Source」(公開元)で、「Deploy from a branch」を選びます。
 3. 「Branch」で、公開するブランチと `/docs` フォルダを選び、「Save」を押します。
 
+> **サイトを見られる人** 非公開リポジトリから公開しても、サイトは誰でも見られます。GitHub Free の GitHub Pages は公開リポジトリで使え、非公開リポジトリでは GitHub Pro や Team などのプランが要ります。社内だけに見せるには、GitHub Enterprise Cloud の[非公開の公開](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)が要ります。
+{: .warning }
+
 数分たつと、サイトが公開されます。リポジトリのルートや GitHub Actions で公開する方法は、[公開の方法](publish.md)を見てください。
 
 AI にページを作らせるときは、[AI に渡す情報](ai.md)をコピーして使えます。
