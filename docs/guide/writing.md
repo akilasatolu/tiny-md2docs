@@ -126,7 +126,7 @@ bundle exec jekyll serve
 
 ## Heading links
 
-When you hover over a heading from h2 to h6, a `#` link to that heading appears. On touch screens, it is always shown. This link needs JavaScript.
+When you hover over a heading from h2 to h6, a `#` mark appears. Press it to copy the URL of that heading: the page does not move, and the mark changes to ✓ for a moment. On touch screens, it is always shown. This needs JavaScript.
 
 ## Printing
 

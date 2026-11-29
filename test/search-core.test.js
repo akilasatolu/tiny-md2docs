@@ -126,21 +126,6 @@ test('evaluation cases from docs/', () => {
   assert.deepEqual(failed, []);
 });
 
-test('fuzzy: one edit away for words of 4+ letters, at half score', () => {
-  const ix = createIndex([
-    { id: 0, title: 'search', headings: [], content: '' },
-    { id: 1, title: 'other', headings: [], content: 'search' },
-    { id: 2, title: 'cat', headings: [], content: '' },
-  ]);
-  assert.deepEqual(ids(ix, 'serch'), [0, 1]);
-  assert.deepEqual(ids(ix, 'seacrh'), []);
-  assert.deepEqual(ids(ix, 'ca'), [2]);
-  assert.deepEqual(ids(ix, 'cot'), []);
-  const exact = ix.search('search')[0].score;
-  const fuzzy = ix.search('serch')[0].score;
-  assert.ok(fuzzy < exact);
-});
-
 // An index of body-only documents, for the Japanese matching tests.
 function bodies(...contents) {
   return createIndex(contents.map((content, id) => ({ id, title: '', headings: [], content })));
@@ -160,21 +145,9 @@ test('CJK runs must appear unbroken', () => {
   assert.deepEqual(marked(bodies(text), '設定 変更', text), ['設定', '変更']);
 });
 
-test('final long vowel mark of 4+ letter katakana words is ignored', () => {
-  for (const content of ['サーバー', 'サーバ']) {
-    for (const q of ['サーバー', 'サーバ', 'ｻｰﾊﾞｰ', 'さーばー']) assert.deepEqual(ids(bodies(content), q), [0], q + ' ' + content);
-  }
-  assert.equal(normalize('コピー'), 'こぴー');
-  assert.equal(normalize('キー'), 'きー');
-  const text = 'サーバーを起動する';
-  assert.deepEqual(marked(bodies(text), 'サーバ', text), ['サーバー']);
-  assert.deepEqual(ids(bodies('ファイルのコピペ'), 'のコピー'), []);
-  assert.deepEqual(ids(bodies('このコピペ'), 'このコピー'), []);
-});
-
-test('particles are dropped only when nothing matches', () => {
-  assert.deepEqual(ids(bodies('設定の方法', '設定方法'), '設定の方法'), [0]);
-  assert.deepEqual(ids(bodies('設定方法'), '設定の方法'), [0]);
-  assert.deepEqual(ids(bodies('色は自由に変えるとよい'), '色を変える'), [0]);
-  assert.deepEqual(ids(bodies('はじめて使う'), 'はじめに'), []);
+test('no spelling, long vowel mark or particle correction', () => {
+  assert.deepEqual(ids(bodies('search'), 'serch'), []);
+  assert.deepEqual(ids(bodies('サーバーを起動する'), 'サーバ'), [0]);
+  assert.deepEqual(ids(bodies('サーバを起動する'), 'サーバー'), []);
+  assert.deepEqual(ids(bodies('設定方法'), '設定の方法'), []);
 });

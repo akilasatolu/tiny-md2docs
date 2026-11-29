@@ -10,8 +10,14 @@
   }
 }
 
+// Shown for a moment after the link is copied.
+.tm2d-heading-link.is-done::after {
+  content: "\2713";
+}
+
 .tm2d-content :hover > .tm2d-heading-link,
-.tm2d-heading-link:focus-visible {
+.tm2d-heading-link:focus-visible,
+.tm2d-heading-link.is-done {
   opacity: 1;
 }
 

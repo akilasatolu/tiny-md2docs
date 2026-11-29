@@ -1,8 +1,6 @@
 const COMBINING = /[゙゚ﾞﾟ̀-ͯ]/;
 const CJK = /(?:(?=\p{L})[\p{scx=Han}\p{scx=Hira}\p{scx=Kana}\p{scx=Hang}])+/u;
 const TOKEN = /((?:(?=\p{L})[\p{scx=Han}\p{scx=Hira}\p{scx=Kana}\p{scx=Hang}])+)|((?:(?![\p{scx=Han}\p{scx=Hira}\p{scx=Kana}\p{scx=Hang}])[\p{L}\p{N}])+)/gu;
-const PARTICLE = /(?<=[\p{sc=Han}\p{sc=Kana}ーA-Za-z0-9])(?:から|まで|より|など|[のをにはがでとへもや])+(?=[\p{sc=Han}\p{sc=Kana}A-Za-z0-9])/gu;
-const LONG_HIRA = /(?<![ぁ-ゖァ-ヺー])([ぁ-ゖー]{3,})ー(?![ぁ-ゖァ-ヺー])/g;
 const FIELDS = ['title', 'headings', 'content'];
 const WEIGHT = { title: 10, headings: 4, content: 1 };
 
@@ -12,23 +10,11 @@ let out = '';
 const start = [];
 const end = [];
 let i = 0;
-let kana = 0;
-const trim = () => {
-if (kana >= 4 && out.endsWith('ー')) {
-out = out.slice(0, -1);
-start.pop();
-const e = end.pop();
-end[end.length - 1] = e;
-}
-kana = 0;
-};
 while (i < text.length) {
 const s = i;
 i += text.codePointAt(i) > 0xffff ? 2 : 1;
 while (i < text.length && COMBINING.test(text[i])) i++;
 let g = text.slice(s, i).normalize('NFKC').toLowerCase();
-if (/^[ァ-ヺー]+$/.test(g)) kana += g.length;
-else trim();
 g = g.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 g = g.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
 for (let k = 0; k < g.length; k++) {
@@ -37,7 +23,6 @@ end.push(i);
 }
 out += g;
 }
-trim();
 return { text: out, start, end };
 }
 
@@ -73,14 +58,6 @@ p = hay.indexOf(needle, p + needle.length);
 return n;
 }
 
-function near(a, b) {
-if (Math.abs(a.length - b.length) > 1) return false;
-let i = 0;
-while (i < a.length && a[i] === b[i]) i++;
-const x = a.slice(i + 1);
-return x === b.slice(i + 1) || x === b.slice(i) || a.slice(i) === b.slice(i + 1);
-}
-
 function hasTerm(f, term, prefix) {
 if (Array.from(term).length === 1) return f.norm.includes(term);
 if (f.terms.has(term)) return true;
@@ -103,16 +80,8 @@ return { doc, f };
 });
 
 function search(query, opts) {
-const res = find(query, opts);
-if (res.length) return res;
-const text = String(query || '').normalize('NFKC');
-const loose = text.replace(PARTICLE, ' ');
-return loose === text ? res : find(loose, opts);
-}
-
-function find(query, opts) {
 const o = opts || {};
-const q = normalize(String(query || '').normalize('NFKC').replace(LONG_HIRA, '$1')).trim();
+const q = normalize(String(query || '').normalize('NFKC')).trim();
 const terms = split(q);
 if (!terms.length) return [];
 const runs = Array.from(q.matchAll(TOKEN), (m) => m[1]).filter(Boolean);
@@ -140,18 +109,6 @@ hit = true;
 score += WEIGHT[name];
 if (name === 'content') score += 0.2 * count(f.norm, term, 5);
 if (!CJK.test(term)) mark(f, name, term);
-}
-if (!hit && !CJK.test(term) && term.length >= 4) {
-for (const name of FIELDS) {
-const f = it.f[name];
-for (const t of f.terms) {
-if (!near(term, t)) continue;
-hit = true;
-score += WEIGHT[name] / 2;
-mark(f, name, t);
-break;
-}
-}
 }
 if (!hit) ok = false;
 });

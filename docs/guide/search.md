@@ -38,13 +38,11 @@ Before searching, characters are normalized as follows.
 
 - Full-width letters and digits and half-width kana are converted to ordinary characters. "ＡＢＣ" is found by "abc", and "ｶﾞｲﾄﾞ" by "ガイド".
 - Katakana and hiragana are not distinguished. "がいど" also finds "ガイド".
-- The final long vowel mark "ー" of a katakana word of four or more characters is ignored, so "サーバー" and "サーバ" are the same. The same applies to a word of four or more characters typed in hiragana. Short words such as "コピー" and "キー" are left as they are.
+- The long vowel mark "ー" is distinguished. Searching "サーバー" does not find a page that only says "サーバ" ("サーバ" also finds "サーバー").
 - Upper and lower case letters and accent marks are not distinguished. "café" is found by "cafe".
 - Voiced and semi-voiced marks are distinguished. "が" does not find "か".
 
 If you separate several words with spaces, only pages that contain all of the words appear.
-
-When nothing is found, Japanese particles (の, を, に, は, が, で, と, へ, も, や, から, まで, より, など) between Han characters, katakana, or letters and digits are replaced with spaces and the search runs again. "設定の方法" then finds a page that says "設定方法".
 
 ## How search works
 
@@ -52,7 +50,6 @@ When nothing is found, Japanese particles (の, を, に, は, が, で, と, �
 - How words are split: Han characters, hiragana, katakana, and hangul are split into overlapping pairs of two characters, as described in "Searching Japanese, Chinese, and Korean" above. Everything else is split into words made of runs of letters and digits. Symbols such as `_`, `-`, and `.` separate words, so `optional_front_matter` becomes the three words `optional`, `front`, and `matter`. The pairs are used for ranking points. To match, the run must appear unbroken, as described above.
 - Single-character words: they are not matched as pairs or words. Search finds pages where that one character appears anywhere in the title, headings, or body.
 - Prefix match on the last word: for languages matched by word, the last word you type is matched as a prefix. "caf" finds "café".
-- One letter off: for languages matched by word, if a word of four or more letters does not match, words one letter off (one letter added, removed, or replaced) are also searched. "serch" finds "search". Swapped letters ("seacrh") are not found.
 
 ## Ranking
 
@@ -65,7 +62,6 @@ For each word you type, the points for each place it matches are added up, and p
 | Body | 1 (plus 0.2 for each time the word appears, up to 5 times) |
 
 - When the title contains the whole phrase you typed, 5 is added.
-- A word that matched one letter off gets half the points.
 - When the points are equal, shorter titles come first, then the URL order.
 
 ## What is read

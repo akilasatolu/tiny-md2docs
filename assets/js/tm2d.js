@@ -128,7 +128,20 @@ d.querySelectorAll('.tm2d-content :is(h2, h3, h4, h5, h6)[id]').forEach(function
 var a = d.createElement('a');
 a.className = 'tm2d-heading-link';
 a.href = '#' + h.id;
-a.setAttribute('aria-label', linkLabel + ': ' + h.textContent);
+var name = linkLabel + ': ' + h.textContent;
+a.setAttribute('aria-label', name);
+a.addEventListener('click', function (e) {
+if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+e.preventDefault();
+navigator.clipboard.writeText(a.href).then(function () {
+a.setAttribute('aria-label', d.body.dataset.tm2dCopied);
+a.classList.add('is-done');
+setTimeout(function () {
+a.setAttribute('aria-label', name);
+a.classList.remove('is-done');
+}, 2000);
+});
+});
 if (!h.querySelector('img') && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent);
 h.appendChild(a);
 });
