@@ -2,6 +2,8 @@
   今のページの翻訳(自分を含む)を tm2d_translations に入れる。
   言語のフォルダを除いたパスが同じファイルを、翻訳どうしとみなす(guide/config.md と ja/guide/config.md)。
   各要素は「並びのキー␟言語␟URL」の文字列。サイトの lang が先頭で、ほかは言語の順。
+  繰り返しの中で tm2d_lang などをほかのページの値に上書きするので、最後に今のページの値に戻す
+  (戻さないと、head-custom.html が別の言語の値を見る)。
 {%- endcomment -%}
 {%- include lang.html name=page.name path=page.path -%}
 {%- assign _tm2d_rest = tm2d_rest -%}
@@ -16,3 +18,4 @@
   {%- assign _tm2d_found = _tm2d_found | append: _tm2d_rec | append: "␞" -%}
 {%- endfor -%}
 {%- assign tm2d_translations = _tm2d_found | split: "␞" | sort -%}
+{%- include lang.html name=page.name path=page.path -%}

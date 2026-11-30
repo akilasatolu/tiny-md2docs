@@ -24,10 +24,10 @@ Markdown と設定1行で、ドキュメントサイト。GitHub Pages で使う
 > [!NOTE]
 > この設定だけだと、HTML のページと一緒に、元の `.md` ファイルも公開されます。公開したくないときは、[設定](https://akilasatolu.github.io/tiny-md2docs/ja/guide/config.html)を見てください。リポジトリのルートや GitHub Actions で公開する方法は、[公開の方法](https://akilasatolu.github.io/tiny-md2docs/ja/getting-started/publish.html)にあります。
 
-`@v0` は、新しい版が次のビルドから自動で反映されます。版を固定するときは、`@` のあとに版の名前を書きます。版の一覧は [CHANGELOG.md](CHANGELOG.md) にあります。
+`@v0` は、新しい版が次のビルドから自動で反映されます。版を固定するときは、`@` のあとに版の名前を書きます。版の一覧は [CHANGELOG.md](CHANGELOG.md)(英語)にあります。
 
 ```yaml
-remote_theme: akilasatolu/tiny-md2docs@v0.6.0
+remote_theme: akilasatolu/tiny-md2docs@v0.6.1
 ```
 
 ## できること
@@ -81,11 +81,11 @@ script/size.sh            # サイズを測る
 
 `assets/js` のファイルは、容量を減らすため、コメントの行と行頭の字下げを置きません。
 
-版を出すときは、`CHANGELOG.md` と版の表記(`README.md` と `README.ja.md`)を直して commit し、版のタグを付けて、`v0` ブランチも同じ commit に進めます。
+版を出すときは、`CHANGELOG.md`(英語で書く)と版の表記(`README.md` と `README.ja.md`)を直して commit し、版のタグを付けて、`v0` ブランチも同じ commit に進めます。
 
 ```bash
-git tag -a v0.6.0 -m v0.6.0
-git push --atomic origin main v0.6.0 main:v0
+git tag -a v0.6.1 -m v0.6.1
+git push --atomic origin main v0.6.1 main:v0
 ```
 
 ## ライセンス

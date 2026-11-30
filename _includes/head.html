@@ -24,6 +24,17 @@
 <meta name="description" content="{{ _tm2d_desc | strip_html | normalize_whitespace | escape }}">
 {%- endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- include translations.html %}
+{%- if tm2d_translations.size > 1 %}
+  {%- assign _tm2d_default_lang = site.lang | default: "en" %}
+  {%- for _entry in tm2d_translations %}
+    {%- assign _tm2d_pair = _entry | split: "␟" %}
+<link rel="alternate" hreflang="{{ _tm2d_pair[1] | escape }}" href="{{ _tm2d_pair[2] | absolute_url }}">
+    {%- if _tm2d_pair[1] == _tm2d_default_lang %}
+<link rel="alternate" hreflang="x-default" href="{{ _tm2d_pair[2] | absolute_url }}">
+    {%- endif %}
+  {%- endfor %}
+{%- endif %}
 {%- if _tm2d_og_title %}
 <meta property="og:title" content="{{ _tm2d_og_title | escape_once }}">
 {%- endif %}

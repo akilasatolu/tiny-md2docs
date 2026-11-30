@@ -10,6 +10,9 @@ The writing you can use in the body is listed with examples in [Markdown example
 - Write links between pages as a relative path to the `.md` file you link to. When published, they turn into links to the `.html` pages. For example, a link from this page (`docs/guide/writing.md`) to [Overview](../index.md) is written as `../index.md`.
 - Do not use paths that start with `/` (such as `/guide/config.md`). Except on pages directly under `docs/`, the link is not converted and breaks.
 - Also avoid writing `.html` links directly. A `.html` link that starts with `/` breaks on a project page (`https://user.github.io/repo/`).
+- To link to a file such as a PDF or ZIP, put it in `docs/` (for example, `docs/assets/files/`) and write a relative path. Only links to `.md` files turn into `.html`; the path of such a file stays as written. From this page (`docs/guide/writing.md`): `[Sample (PDF)](../assets/files/sample.pdf)`. In a language folder, add one more `../`.
+- To save the file instead of opening it in the browser, add `{: download=""}` right after the link: `[Sample (PDF)](../assets/files/sample.pdf){: download=""}`
+- Search does not look inside these files. Anyone who can see the site can get them.
 
 ## Curly braces
 

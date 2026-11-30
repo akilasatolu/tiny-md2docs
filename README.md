@@ -24,10 +24,10 @@ Markdown and one line of config make a docs site. A small Jekyll theme for GitHu
 > [!NOTE]
 > With only this setting, the original `.md` files are published along with the HTML pages. If you do not want that, see [Configuration](https://akilasatolu.github.io/tiny-md2docs/guide/config.html). To publish from the repository root or with GitHub Actions, see [Publishing](https://akilasatolu.github.io/tiny-md2docs/getting-started/publish.html).
 
-`@v0` picks up new versions automatically at the next build. To fix the version, write the version name after `@`. Versions are listed in [CHANGELOG.md](CHANGELOG.md) (in Japanese).
+`@v0` picks up new versions automatically at the next build. To fix the version, write the version name after `@`. Versions are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ```yaml
-remote_theme: akilasatolu/tiny-md2docs@v0.6.0
+remote_theme: akilasatolu/tiny-md2docs@v0.6.1
 ```
 
 ## Features

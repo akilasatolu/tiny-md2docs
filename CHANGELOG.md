@@ -1,121 +1,128 @@
-# 変更履歴
+# Changelog
+
+## v0.6.1
+
+- Pages with translations now list them in `<head>` (`hreflang`)
+- The documentation explains how to link to files for download
+- The changelog is now written in English
 
 ## v0.6.0
 
-互換性がなくなる変更があります。
+This version has breaking changes.
 
-- 検索の補助を削除した。打ち間違い(1文字違い)の語は見つかりません。「サーバー」で「サーバ」は見つかりません。「設定の方法」で「設定方法」は見つかりません
-- 見出しの `#` は、押すと見出しの URL をコピーします(これまではその見出しへ移動)
+- Removed the search helpers. A mistyped word (one character different) is not found. Searching "サーバー" does not find "サーバ". Searching "設定の方法" does not find "設定方法"
+- Pressing the `#` of a heading copies the URL of the heading (until now it moved to the heading)
+- To stay on the previous version, use `remote_theme: akilasatolu/tiny-md2docs@v0.5.3`
 
 ## v0.5.3
 
-- 「Skip to content」のリンクを削除した
-- Shift+Tab で戻ると、選んでいるリンクやボタンがヘッダーの裏に隠れるのを修正
-- 読み上げ用の見出しの名前に、見出しのリンクの説明が重なるのを修正(画像を含む見出しは除く)
-- `nav.yml` の書き方の注意と、英語以外のサイトの `lang` の指定を文書に追加
+- Removed the "Skip to content" link
+- Fixed: when going back with Shift+Tab, the selected link or button was hidden behind the header
+- Fixed: the description of the heading link overlapped the name of the heading read by screen readers (except headings that contain images)
+- Added to the documentation notes on how to write `nav.yml`, and how to set `lang` for sites that are not in English
 
 ## v0.5.2
 
-- スマホとタブレットで、検索結果を開いたままスクロールすると後ろのページが動くのを修正
-- スマホで、メニューを開いたままスクロールすると後ろのページが動くのを修正
-- 検索の読み込み中は「Searching…」、ページの一覧を読み込めないときは「Search is not available」を出す。読み込み中に閉じた結果が、あとから開くこともなくなります
-- 閉じた検索結果を、検索窓の選び直しや ↓ キーで出し直せるようにした
-- CSS と JS の合計の上限を 11 KB にした
+- Fixed: on phones and tablets, scrolling while the search results were open moved the page behind
+- Fixed: on phones, scrolling while the menu was open moved the page behind
+- Search shows "Searching…" while loading, and "Search is not available" when the list of pages cannot be loaded. Results closed during loading no longer open later
+- Closed search results can be shown again by selecting the search box again or with the ↓ key
+- Set the limit of the total CSS and JS size to 11 KB
 
 ## v0.5.1
 
-- 見出しに `&`、`<`、`>` があると、タブ、サイドバー、目次、検索などに `&amp;` などの文字が出るのを修正。front matter や `nav.yml` の名前に書いた `&amp;` などは、`&` などの文字で出ます
-- `##` や `###` で始まるページで、同じ見出しが2回出るのを修正。このページには h1 を足しません
-- 検索で、各ページの本文の全体を調べる(これまでは先頭の5000文字まで)
-- フォルダとページが多いサイトで、サイドバーを自動で並べるときのビルドを速くした
-- 見出しで始まらないページのブラウザのタブを、サイト名だけでなくファイル名入りにした。404 ページのタブは「404 | サイト名」になります
-- 印刷で、閉じた折りたたみの中身も出す(対応するブラウザ)
-- ページの名前になる見出しの説明を直した
+- Fixed: when a heading had `&`, `<`, or `>`, text such as `&amp;` appeared in the tab, sidebar, table of contents, search, and so on. `&amp;` and the like written in front matter or in names in `nav.yml` appear as characters such as `&`
+- Fixed: on pages that start with `##` or `###`, the same heading appeared twice. No h1 is added to these pages
+- Search looks at the whole body of each page (until now, only the first 5000 characters)
+- Made the build faster when the sidebar is ordered automatically on sites with many folders and pages
+- The browser tab of a page that does not start with a heading now includes the file name, not only the site name. The tab of the 404 page is "404 | site name"
+- Printing includes the content of closed collapsible blocks (in supporting browsers)
+- Fixed the explanation of the heading used as the page name
 
 ## v0.5.0
 
-- GitHub の注意書き(`> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`)を、色の付いた囲みで表示します。これまで文字のまま出ていた注意書きの見た目が変わります
-- `{: .tip }`、`{: .important }`、`{: .caution }` を追加
-- 色の変数 `--tm2d-tip`、`--tm2d-important`、`--tm2d-caution`(ダークモード用は `--tm2d-dark-…`)を追加
-- Mermaid の図と数式を `_includes/body-custom.html` で表示する方法を文書に追加
+- GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) are shown as colored boxes. This changes the look of alerts that appeared as text until now
+- Added `{: .tip }`, `{: .important }`, and `{: .caution }`
+- Added the color variables `--tm2d-tip`, `--tm2d-important`, and `--tm2d-caution` (`--tm2d-dark-…` for dark mode)
+- Added to the documentation how to show Mermaid diagrams and math with `_includes/body-custom.html`
 
 ## v0.4.0
 
-互換性がなくなる変更があります。
+This version has breaking changes.
 
-- 設定の `theme_options` を廃止。指定は無視されます
-- ロゴとファビコンは、`_config.yml` の直下の `logo` と `favicon` に書き直してください
-- 画面の文言は英語に固定しました(日本語や韓国語のサイトも英語になります)
-- ダークモードを `light` や `dark` に固定する指定はできません。OS の設定に合わせ、切り替えボタンが出ます
-- `_includes/t.html` を削除しました。テーマのファイルを複製して `t.html` を呼ぶ `_includes` や `_layouts` を置いている場合は、ビルドが失敗するので、その呼び出しを文字に書き換えてください
-- リファレンスの `theme_options` のページを削除しました
-- 前の版のままにするときは `remote_theme: akilasatolu/tiny-md2docs@v0.3.3` と指定します
+- Removed the `theme_options` setting. It is ignored
+- Rewrite the logo and favicon as `logo` and `favicon` at the top level of `_config.yml`
+- The on-screen text is fixed to English (also on Japanese and Korean sites)
+- Dark mode can no longer be fixed to `light` or `dark`. It follows the OS setting, and a toggle button appears
+- Removed `_includes/t.html`. If you have copies of theme files in `_includes` or `_layouts` that call `t.html`, the build fails, so replace those calls with text
+- Removed the `theme_options` page of the reference
+- To stay on the previous version, use `remote_theme: akilasatolu/tiny-md2docs@v0.3.3`
 
 ## v0.3.3
 
-- 列の多い日本語の表が1文字ずつ折れるのと、長い URL で画面が横にはみ出すのを修正
-- サイドバーの自動の並びで、`index.md` のないフォルダは `README.md` の見出しをグループ名にする
-- サイドバーの自動の並びで、各フォルダの先頭を `index.md`(なければ `README.md`)にした。名前が前のファイルがあるフォルダは、順と前後のリンクが変わる
-- 波かっこの書き方、トップページ、使えない書き方などを文書に追記
+- Fixed: Japanese tables with many columns wrapped one character per line, and long URLs made the screen overflow sideways
+- In the automatic sidebar order, a folder without `index.md` uses the heading of `README.md` as the group name
+- In the automatic sidebar order, `index.md` (or else `README.md`) comes first in each folder. In folders with files whose names come earlier, the order and the previous and next links change
+- Added to the documentation how to write curly braces, the top page, unsupported writing, and so on
 
 ## v0.3.2
 
-- 検索窓の×ボタンのホバーの背景が、枠線にかからないように修正
-- CSS と JS の合計の上限を 10 KB にした
+- Fixed: the hover background of the × button in the search box overlapped the border
+- Set the limit of the total CSS and JS size to 10 KB
 
 ## v0.3.1
 
-- JavaScript のコメントの行と字下げを除き、容量を減らした
-- ダークモードの切り替えボタンを押すとエラーが出て、ボタンの読み上げ用の名前が変わらない不具合を直した
+- Reduced the size by removing comment lines and indentation from the JavaScript
+- Fixed a bug where pressing the dark mode toggle button caused an error and the name of the button read by screen readers did not change
 
 ## v0.3.0
 
-互換性がなくなる変更があります。必要な機能に絞りました。
+This version has breaking changes. The theme is narrowed down to the necessary features.
 
-- 多言語は、言語のフォルダ(`docs/ja/` など)で分ける方式だけにしました。ファイル名の方式(`x.ja.md`)は使えません。移し方は次のとおりです。
-  - `docs/x.ja.md` を `docs/ja/x.md` にする。ページ間のリンクと画像のパス、`nav.<lang>.yml` の URL を直す(`/x.ja.html` は `/ja/x.html`)。公開される URL も変わります
-  - `lang_layout` の行は消してかまいません
-  - `it/` や `id/` のような2文字の名前のフォルダは、言語とみなされます
-- 設定の `sidebar`、`search`、`prev_next`、`toc`、`breadcrumb`、`code_copy`、`top_link`、`heading_link`、`github_link`、`search_content_limit`、`lang_layout` を削除。指定しても無視され、部品は常に出ます
-- パンくず、「ページ先頭へ戻る」、目次の読んでいる見出しの強調、`Intl.Segmenter` による検索の順位の補正を削除
-- 前の版のままにするときは `remote_theme: akilasatolu/tiny-md2docs@v0.2.2` と指定します
+- Multiple languages are supported only by splitting into language folders (such as `docs/ja/`). The file name method (`x.ja.md`) can no longer be used. To move:
+  - Make `docs/x.ja.md` into `docs/ja/x.md`. Fix links between pages, image paths, and URLs in `nav.<lang>.yml` (`/x.ja.html` becomes `/ja/x.html`). The published URLs change too
+  - You can delete the `lang_layout` line
+  - Folders with two-letter names such as `it/` and `id/` are treated as languages
+- Removed the settings `sidebar`, `search`, `prev_next`, `toc`, `breadcrumb`, `code_copy`, `top_link`, `heading_link`, `github_link`, `search_content_limit`, and `lang_layout`. They are ignored, and the parts are always shown
+- Removed breadcrumbs, "Back to top", the highlight of the current heading in the table of contents, and the search ranking adjustment by `Intl.Segmenter`
+- To stay on the previous version, use `remote_theme: akilasatolu/tiny-md2docs@v0.2.2`
 
 ## v0.2.2
 
-- `_includes/head-custom.html` と `_includes/body-custom.html` で、`<head>` と `</body>` の直前に足せる
-- `@import "{{ site.theme }}";` で読み込める
-- `post` レイアウトを追加。投稿(`_posts`)がテーマの画面で表示される
-- `{% highlight %}` のコードにもコピーのボタンを出す(行番号はコピーしない)
-- テーマのロゴ画像(`/assets/images/tm2d-mark.svg`、`tm2d-wordmark.svg`)は配らない
+- You can add to the end of `<head>` and just before `</body>` with `_includes/head-custom.html` and `_includes/body-custom.html`
+- The theme can be loaded with `@import "{{ site.theme }}";`
+- Added the `post` layout. Posts (`_posts`) are shown in the theme's screen
+- The copy button also appears on `{% highlight %}` code (line numbers are not copied)
+- The theme's logo images (`/assets/images/tm2d-mark.svg` and `tm2d-wordmark.svg`) are not distributed
 
 ## v0.2.1
 
-- `theme_options.lang_layout: folder` を追加。言語のフォルダ(`docs/ja/` など)で多言語にする形も選べる。サイトの `lang` の言語は `docs/` の直下に置く。指定がなければ、今までどおりファイル名で決まる
-- `v0.1.5` 以前のフォルダ構成から移るときは、`lang_layout: folder` を足し、`_config.yml` の `defaults` の `lang` を消す。翻訳どうしは、`ref` ではなく、言語のフォルダを除いたパスが同じファイルになる。ページごとの設定(`nav_order` など)は戻らない
+- Added `theme_options.lang_layout: folder`. You can also choose to support multiple languages with language folders (such as `docs/ja/`). Put pages in the language of the site's `lang` directly under `docs/`. Without this setting, the language is decided by the file name as before
+- When moving from the folder structure of `v0.1.5` or earlier, add `lang_layout: folder` and delete `lang` from `defaults` in `_config.yml`. Translations are files whose paths are the same apart from the language folder, not `ref`. Per-page settings (such as `nav_order`) do not come back
 
 ## v0.2.0
 
-互換性がなくなる変更があります。
+This version has breaking changes.
 
-- ページの言語は、ファイル名で決める方式に変更。`config.md` はサイトの `lang`、`config.ja.md` は日本語。同じフォルダで言語を除いた名前が同じファイルは、翻訳どうしになる
-- ページごとの設定の `nav_order`、`nav_exclude`、`search_exclude`、`toc`、`description`、`image`、`lang`、`ref` を削除。`defaults` で指定しても効かない。順番を決めるには `nav.yml` を使う
-- これまで検索や自動のサイドバーから外していたページも出る
-- 言語ごとのフォルダ(`docs/ja/` など)を使うサイトは、次のように移してください。`docs/ja/x.md` を `docs/x.ja.md` にする。`_config.yml` の `defaults` の `lang` を消す。ページ間のリンクと画像のパス、`nav.<lang>.yml` の URL を直す(`/ja/x.html` は `/x.ja.html`)。公開される URL も変わります
-- 前の版のままにするときは `remote_theme: akilasatolu/tiny-md2docs@v0.1.5` と指定します
+- The language of a page is now decided by the file name. `config.md` is the site's `lang`, and `config.ja.md` is Japanese. Files in the same folder whose names are the same apart from the language are translations of each other
+- Removed the per-page settings `nav_order`, `nav_exclude`, `search_exclude`, `toc`, `description`, `image`, `lang`, and `ref`. Setting them with `defaults` has no effect. Use `nav.yml` to decide the order
+- Pages that were left out of search or the automatic sidebar until now also appear
+- Sites that use a folder for each language (such as `docs/ja/`) should move as follows. Make `docs/ja/x.md` into `docs/x.ja.md`. Delete `lang` from `defaults` in `_config.yml`. Fix links between pages, image paths, and URLs in `nav.<lang>.yml` (`/ja/x.html` becomes `/x.ja.html`). The published URLs change too
+- To stay on the previous version, use `remote_theme: akilasatolu/tiny-md2docs@v0.1.5`
 
 ## v0.1.5
 
-互換性がなくなる変更があります。
+This version has breaking changes.
 
-- 導入の指定を `@v0` に変更。`@v0` を指定すると、新しい版が次のビルドから反映される
-- 本文用のクラスを削除
-  - ボタン: `.button`、`.button-*`、`.disabled`
-  - バッジ: `.badge`、`.badge-*`
-  - 表示結果の枠: `.preview`
-  - 装飾: `.font-size-*`、`.font-weight-*`、`.font-family-mono`、`.line-height-*`、`.letter-spacing-*`、`.text-transform-uppercase`、`.heading-*`、`.align-*`、`.color-*`、`.background-*`、`.display-*`、`.float-*`、`.visually-hidden`、`.justify-content-*`、`.vertical-align-*`、`.margin-*`、`.padding-*`、`.from-768-*`、`.from-1200-*`
-- 色の CSS 変数 `--tm2d-color-*` を削除
-- 「UI パーツ」のページを削除
-- これらを使っているサイトは、`docs/assets/css/style.scss` で `@import "tm2d";` の後ろに同じ名前のクラスを定義すると、本文を直さずに使えます。前の版のままにするときは `remote_theme: akilasatolu/tiny-md2docs@v0.1.4` と指定します
+- Changed the installation setting to `@v0`. With `@v0`, new versions take effect from the next build
+- Removed the classes for page bodies
+  - Buttons: `.button`, `.button-*`, `.disabled`
+  - Badges: `.badge`, `.badge-*`
+  - Result frame: `.preview`
+  - Decoration: `.font-size-*`, `.font-weight-*`, `.font-family-mono`, `.line-height-*`, `.letter-spacing-*`, `.text-transform-uppercase`, `.heading-*`, `.align-*`, `.color-*`, `.background-*`, `.display-*`, `.float-*`, `.visually-hidden`, `.justify-content-*`, `.vertical-align-*`, `.margin-*`, `.padding-*`, `.from-768-*`, `.from-1200-*`
+- Removed the color CSS variables `--tm2d-color-*`
+- Removed the "UI parts" page
+- Sites that use these can keep using them without changing page bodies, by defining classes with the same names after `@import "tm2d";` in `docs/assets/css/style.scss`. To stay on the previous version, use `remote_theme: akilasatolu/tiny-md2docs@v0.1.4`
 
 ```scss
 .margin-top-4 { margin-top: 1rem !important; }
@@ -123,46 +130,46 @@
 
 ## v0.1.4
 
-- 検索の本文は、検索窓に入ったときに各ページから読み込む方式に変更
-- `assets/js/search-ui.js` を上書きしているサイトは、新しい版に合わせる必要がある(合わせないと本文を検索できない)
-- 画面の文言と `lang` の出力、CI の設定を調整
+- The body text for search is now loaded from each page when you enter the search box
+- Sites that override `assets/js/search-ui.js` need to match the new version (otherwise the body cannot be searched)
+- Adjusted the on-screen text, the `lang` output, and the CI settings
 
 ## v0.1.3
 
-- タッチ画面で検索欄を押しても画面が拡大しないように、入力欄の文字を 16px に変更
+- Changed the text in the input box to 16px so that the screen does not zoom when you press the search box on touch screens
 
 ## v0.1.2
 
-- 狭い画面で検索欄を開いても本文が隠れないように、本文を欄の下に表示
+- The body is shown below the search box so that it is not hidden when the search box is open on narrow screens
 
 ## v0.1.1
 
-- 言語の切り替えは、地球のアイコンを押すと開く一覧に変更
-- ヘッダーのボタンは、GitHub、言語の順に変更
-- 狭い画面でも GitHub のアイコンを表示
-- 狭い画面で入りきらないサイト名は省略して表示
+- The language switch is now a list that opens when you press the globe icon
+- Changed the order of the header buttons to GitHub, then language
+- The GitHub icon is also shown on narrow screens
+- A site name that does not fit on narrow screens is shortened
 
 ## v0.1.0
 
-最初の版。
+The first version.
 
-- `remote_theme` の1行で使える、GitHub Pages 向けの Jekyll テーマ
-- サイドバー(`nav.yml` か、フォルダからの自動の並び)、前後リンク、パンくず、目次
-- 日本語に対応したサイト内検索(あいまい検索、Intl.Segmenter による順位の補正)
-- ダークモード(`auto`、`light`、`dark`)
-- CSS 変数による色、文字、幅の変更
-- 注意書きの囲み、コードのコピー、404 ページ
-- 多言語(言語ごとのフォルダ、`nav.<lang>.yml`、言語の切り替え、言語ごとの文言の上書き)
-- 既定の言語と画面の文言は英語(ほかの言語の文言は `theme_options.strings` に書く)
-- フッターの「Powered by tiny-md2docs」の表示
-- 自動の並びで、フォルダの `index.md` もサイドバーの項目に表示
-- 注意書きの囲みのタイトル(`data-title`)
-- UI パーツ(ボタン、バッジ、表示結果の枠、色・文字・配置・余白・画面幅のユーティリティクラス)
-- 「ページ先頭へ戻る」と見出しのリンク
-- 印刷用のスタイル、h5・h6 の見出し
-- サイドバーとパンくずの階層は、段数の制限なし(`nav.yml` の入れ子は48段まで)
-- 本文の折りたたみ(`<details>`)のスタイル
-- タスクリストと定義リストのスタイル
-- 目次から見出しを外す `no_toc`
-- 移動先のあるグループは、パンくずがリンク
-- 日本語の検索で、続いて入力した語は続いた形で照合し、カタカナ語の末尾の長音の違いと、0件のときの助詞を吸収
+- A Jekyll theme for GitHub Pages that works with one `remote_theme` line
+- Sidebar (ordered by `nav.yml` or automatically from folders), previous and next links, breadcrumbs, table of contents
+- Site search that supports Japanese (fuzzy search, ranking adjustment by Intl.Segmenter)
+- Dark mode (`auto`, `light`, `dark`)
+- Changing colors, fonts, and widths with CSS variables
+- Callout boxes, code copy, 404 page
+- Multiple languages (a folder for each language, `nav.<lang>.yml`, language switch, overriding text for each language)
+- The default language and on-screen text are English (write text for other languages in `theme_options.strings`)
+- The "Powered by tiny-md2docs" footer
+- In the automatic order, a folder's `index.md` also appears as a sidebar item
+- Titles for callout boxes (`data-title`)
+- UI parts (buttons, badges, result frames, utility classes for color, text, layout, spacing, and screen width)
+- "Back to top" and heading links
+- Print styles, h5 and h6 headings
+- No limit on the depth of the sidebar and breadcrumbs (`nav.yml` can be nested up to 48 levels)
+- Styles for collapsible blocks (`<details>`) in the body
+- Styles for task lists and definition lists
+- `no_toc` to leave headings out of the table of contents
+- Groups that have a destination are links in the breadcrumbs
+- In Japanese search, words typed in succession are matched in succession, and differences in the trailing long vowel of katakana words, and particles when there are no results, are absorbed
