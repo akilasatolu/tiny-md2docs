@@ -21,6 +21,9 @@ grep -v '^remote_theme:' "$root/docs/_config.yml" > "$out/_config.yml"
 printf '\ntheme: null\n' >> "$out/_config.yml"
 
 export BUNDLE_GEMFILE="$root/Gemfile"
+# Jekyll は、今のフォルダに Gemfile があるときだけ Gemfile のプラグインを読み込む。
+# 読み込まないと safe モードにならず、ページも正しく作られないので、ルートに移る。
+cd "$root"
 if [ "${1:-}" = "serve" ]; then
   bundle exec jekyll serve --source "$out" --destination "$out/_site"
 else
