@@ -148,7 +148,6 @@ docs/assets/css/style.scss を作ります。最初の2行と @import は必須�
 ## 使えないことと制限
 - GitHub Pages の標準のビルドで動くものだけを使います。独自のプラグインは使えません。
 - Mermaid の図と数式は、テーマでは描かれません。描くときは docs/_includes/body-custom.html で Mermaid や MathJax を読み込みます。
-- フッターの「Powered by tiny-md2docs」は消せません。
 - 言語をまたいだ検索はできません。
 - README.md、LICENSE.md などは、front matter がないとページになりません(README.md は、index.md のないフォルダのトップページになる場合を除きます)。
 - 余白、色、文字、ボタン、バッジ、表示の見本の枠のクラスはありません。必要なら docs/assets/css/style.scss に定義します。

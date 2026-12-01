@@ -47,7 +47,6 @@ For individuals, open-source, and library developers who want to publish docs fr
 - On GitHub Free, GitHub Pages works with public repositories. A private repository needs a plan such as GitHub Pro or Team
 - The published site is visible to everyone, even when the repository is private. To limit it to your organization, you need GitHub Enterprise Cloud and [private publishing](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)
 - The on-screen text is in English only
-- The "Powered by tiny-md2docs" footer on every page cannot be removed
 
 ## Configuration and colors
 

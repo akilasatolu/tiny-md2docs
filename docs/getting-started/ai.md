@@ -148,7 +148,6 @@ Create docs/assets/css/style.scss. The first two lines and the @import are requi
 ## What you cannot do, and limits
 - Use only what works with the standard GitHub Pages build. Custom plugins cannot be used.
 - Mermaid diagrams and math are not drawn by the theme. To draw them, load Mermaid or MathJax in docs/_includes/body-custom.html.
-- The "Powered by tiny-md2docs" footer cannot be removed.
 - Search does not cross languages.
 - README.md, LICENSE.md, and the like do not become pages without front matter (except when README.md becomes the top page of a folder without index.md).
 - The theme has no classes for spacing, colors, text, buttons, badges, or preview frames. If you need one, define it in docs/assets/css/style.scss.

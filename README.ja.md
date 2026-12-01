@@ -47,7 +47,6 @@ remote_theme: akilasatolu/tiny-md2docs@v0.6.1
 - GitHub Free の GitHub Pages は、公開リポジトリで使えます。非公開リポジトリでは、GitHub Pro や Team などのプランが要ります
 - 非公開リポジトリから公開しても、サイトは誰でも見られます。社内だけに見せるには、GitHub Enterprise Cloud の[非公開の公開](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)が要ります
 - 画面の文言は英語だけです
-- すべてのページの下の「Powered by tiny-md2docs」は消せません
 
 ## 設定と色
 

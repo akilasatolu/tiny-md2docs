@@ -54,5 +54,4 @@ tm2d(tiny-md2docs)は、GitHub Pages で使う小さな Jekyll テーマです�
 - GitHub Free の GitHub Pages は、公開リポジトリで使えます。非公開リポジトリでは、GitHub Pro や Team などのプランが要ります
 - 非公開リポジトリから公開しても、サイトは誰でも見られます。社内だけに見せるには、GitHub Enterprise Cloud の[非公開の公開](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)が要ります
 - テーマの画面の文言(ボタンや検索窓など)は、英語だけです
-- フッターの「Powered by tiny-md2docs」は消せません
 - GitHub Pages の標準のビルドで動くため、独自のプラグインは使えません

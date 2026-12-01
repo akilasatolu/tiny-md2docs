@@ -148,7 +148,6 @@ docs/assets/css/style.scss를 만듭니다. 처음 두 줄과 @import는 필수�
 ## 할 수 없는 것과 제한
 - GitHub Pages의 표준 빌드에서 동작하는 것만 사용합니다. 자체 플러그인은 쓸 수 없습니다.
 - Mermaid 그림과 수식은 테마에서 그리지 않습니다. 그리려면 docs/_includes/body-custom.html에서 Mermaid나 MathJax를 불러옵니다.
-- 바닥글의 "Powered by tiny-md2docs"는 없앨 수 없습니다.
 - 언어를 넘나드는 검색은 할 수 없습니다.
 - README.md, LICENSE.md 등은 front matter가 없으면 페이지가 되지 않습니다(index.md가 없는 폴더에서 README.md가 첫 페이지가 되는 경우는 제외).
 - 여백, 색상, 글자, 버튼, 배지, 표시 예시 틀의 클래스는 없습니다. 필요하면 docs/assets/css/style.scss에 정의합니다.

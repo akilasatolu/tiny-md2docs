@@ -49,10 +49,6 @@ favicon: /assets/images/favicon.svg
 
 버튼이나 검색창 같은 화면의 문구는 영어뿐입니다.
 
-## 푸터
-
-모든 페이지 아래에 'Powered by tiny-md2docs'와 tiny-md2docs 문서 사이트로 가는 링크가 나옵니다. 숨기는 설정은 없습니다. 문구는 어느 언어의 페이지에서든 영어 그대로입니다.
-
 ## 404 페이지
 
 존재하지 않는 URL을 열면 테마가 준비한 404 페이지(영어로는 'Page not found')가 나옵니다. 직접 둘 필요가 없습니다.
