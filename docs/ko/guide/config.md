@@ -49,6 +49,19 @@ favicon: /assets/images/favicon.svg
 
 버튼이나 검색창 같은 화면의 문구는 영어뿐입니다.
 
+## 사이트맵
+
+검색 엔진용 페이지 목록(`sitemap.xml`)을 공개하려면 GitHub Pages가 지원하는 [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) 플러그인을 `_config.yml`에 추가합니다. 이미 `plugins`가 있으면 그 안에 줄을 추가합니다.
+
+```yaml
+plugins:
+  - jekyll-sitemap
+```
+
+- 목록에는 사이드바에 없는 페이지와 `.html`, `.pdf` 파일도 들어갑니다. 페이지를 빼려면 front matter에 `sitemap: false`를 씁니다. 목록에서 빼도 페이지는 공개됩니다.
+- 플러그인은 사이트맵의 위치를 크롤러에게 알리는 `robots.txt`도 만듭니다. 크롤러는 `robots.txt`를 도메인 바로 아래에서만 읽으므로 프로젝트 페이지(`https://user.github.io/repo/`)에서는 효과가 없습니다. 사이트맵 URL은 Google Search Console 등에서 제출합니다.
+- `sitemap.xml`이나 `robots.txt`를 직접 두면 플러그인은 그 파일을 만들지 않습니다.
+
 ## 404 페이지
 
 존재하지 않는 URL을 열면 테마가 준비한 404 페이지(영어로는 'Page not found')가 나옵니다. 직접 둘 필요가 없습니다.

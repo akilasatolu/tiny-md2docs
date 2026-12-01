@@ -49,6 +49,19 @@ Write the paths as paths from the site root. Even for a project page (`https://u
 
 The theme's on-screen text, such as buttons and the search box, is in English only.
 
+## Sitemap
+
+To publish a list of pages for search engines (`sitemap.xml`), add the [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) plugin, which GitHub Pages supports, to `_config.yml`. If you already have `plugins`, add the line to it.
+
+```yaml
+plugins:
+  - jekyll-sitemap
+```
+
+- The list also includes pages that are not in the sidebar, and `.html` and `.pdf` files. To leave a page out, write `sitemap: false` in its front matter. Pages left out of the list are still published.
+- The plugin also creates `robots.txt`, which tells crawlers where the sitemap is. Crawlers read `robots.txt` only at the root of a domain, so it has no effect on a project page (`https://user.github.io/repo/`). Submit the URL of the sitemap in a tool such as Google Search Console.
+- If you put your own `sitemap.xml` or `robots.txt`, the plugin does not create that file.
+
 ## 404 page
 
 When you open a URL that does not exist, the theme shows its own 404 page ("Page not found" in English). You do not need to add one.

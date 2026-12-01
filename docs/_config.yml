@@ -6,3 +6,5 @@ optional_front_matter:
   remove_originals: true
 favicon: /assets/images/tm2d-mark.svg
 image: /assets/images/screenshot.png
+plugins:
+  - jekyll-sitemap

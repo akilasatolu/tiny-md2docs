@@ -49,6 +49,19 @@ favicon: /assets/images/favicon.svg
 
 ボタンや検索窓などの画面の文言は、英語だけです。
 
+## サイトマップ
+
+検索エンジン向けのページの一覧(`sitemap.xml`)を公開するには、GitHub Pages が対応している [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) プラグインを `_config.yml` に足します。すでに `plugins` があるときは、その中に行を足します。
+
+```yaml
+plugins:
+  - jekyll-sitemap
+```
+
+- 一覧には、サイドバーにないページや、`.html` と `.pdf` のファイルも入ります。ページを外すには、front matter に `sitemap: false` を書きます。一覧から外しても、ページは公開されます。
+- プラグインは、サイトマップの場所をクローラーに知らせる `robots.txt` も作ります。クローラーが `robots.txt` を読むのはドメインの直下だけなので、プロジェクトページ(`https://user.github.io/repo/`)では効果がありません。サイトマップの URL は、Google Search Console などで送信します。
+- 自分で `sitemap.xml` や `robots.txt` を置くと、プラグインはそのファイルを作りません。
+
 ## 404 ページ
 
 存在しない URL を開くと、テーマが用意した 404 ページ(英語では「Page not found」)が出ます。自分で置く必要はありません。
