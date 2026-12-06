@@ -1,6 +1,6 @@
 remote_theme: akilasatolu/tiny-md2docs
 title: tm2d
-description: Turn Markdown into a documentation site on GitHub Pages with one line of config. Sidebar and search included.
+description: Don't stop at the README. Turn Markdown into a documentation site on GitHub Pages with one line of config. Sidebar and search included.
 lang: en
 optional_front_matter:
   remove_originals: true
