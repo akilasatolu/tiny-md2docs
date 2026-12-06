@@ -2,11 +2,25 @@
 
 [English](README.md) | 日本語
 
-Markdown と設定1行で、ドキュメントサイト。GitHub Pages で使う、小さな Jekyll のテーマです。
+README で終わらせない。設定1行で、ドキュメントサイト。GitHub Pages で使う、小さな Jekyll のテーマです。
 
 **見本: [https://akilasatolu.github.io/tiny-md2docs/ja/](https://akilasatolu.github.io/tiny-md2docs/ja/)**(このテーマで作っています)
 
 ![tm2d で作ったページ](docs/assets/images/screenshot.png)
+
+## なぜ tm2d か
+
+個人開発でいろいろ作っても、ドキュメントは README に書いて終わり。そんな人は多いと思います。ドキュメントサイトを一から作るのは大変で、作ったあとに手を入れ続ける時間もありません。
+
+それでも、せっかく作ったものは、使い方まで届いてほしい。
+
+tm2d は、そんな人がストレスなくドキュメントを公開できるように作りました。GitHub Pages と Jekyll の仕組みにそのまま乗るので、書くのは設定1行と Markdown だけです。
+
+## 手間がかからない理由
+
+- **設定は1行。** `remote_theme` を書くだけ。ワークフロー、npm、プラグインの追加は要りません
+- **書くのは Markdown だけ。** フォルダの構成から、サイドバーが自動でできます
+- **手入れが要らない。** push すると GitHub がビルドします。テーマも `@v0` なら次のビルドで新しい版になります
 
 ## 導入
 
@@ -37,16 +51,17 @@ remote_theme: akilasatolu/tiny-md2docs@v0.6.1
 - 目次、前後のリンク、ダークモード、コードの色分けとコピー
 - GitHub の注意書き、多言語、スマートフォンの表示、印刷
 - CSS 変数での色と文字の変更、`head-custom.html` などでの[拡張](https://akilasatolu.github.io/tiny-md2docs/ja/guide/jekyll.html)
-- GitHub Pages の標準のビルドだけで動きます。ワークフロー、npm、プラグインの追加は要りません
 - CSS と JS は、合わせて gzip で 11 KB 以下です
 
 ## 向いている人と条件
 
-公開リポジトリのドキュメントを手早く公開したい個人や OSS・ライブラリの開発者と、社内のドキュメントを手早くまとめたいチームに向いています。
+作ったもののドキュメントを README だけで済ませてきた個人開発の人、時間をかけずにちゃんとしたサイトにしたい OSS・ライブラリの開発者、社内のドキュメントを手早くまとめたいチームに向いています。
 
 - GitHub Free の GitHub Pages は、公開リポジトリで使えます。非公開リポジトリでは、GitHub Pro や Team などのプランが要ります
 - 非公開リポジトリから公開しても、サイトは誰でも見られます。社内だけに見せるには、GitHub Enterprise Cloud の[非公開の公開](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)が要ります
 - 画面の文言は英語だけです
+
+まずは、README の文章を `docs/index.md` に移すところから始めてみてください。
 
 ## 設定と色
 

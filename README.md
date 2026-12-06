@@ -2,11 +2,25 @@
 
 English | [日本語](README.ja.md)
 
-Markdown and one line of config make a docs site. A small Jekyll theme for GitHub Pages.
+Don't stop at the README. One line of config makes a docs site. A small Jekyll theme for GitHub Pages.
 
 **Demo: [https://akilasatolu.github.io/tiny-md2docs/](https://akilasatolu.github.io/tiny-md2docs/)** (built with this theme)
 
 ![A page made with tm2d](docs/assets/images/screenshot.png)
+
+## Why tm2d
+
+Many of us build things on the side, and the docs end at the README. Building a docs site takes effort, and there is no time to keep it up afterward.
+
+Still, what you built deserves to be understood, not just found.
+
+tm2d lets you publish docs with zero stress. It runs on GitHub Pages and its built-in Jekyll, so all you write is one line of config and Markdown.
+
+## Why it takes no effort
+
+- **One line of config.** Just `remote_theme`. No workflow, npm, or extra plugins
+- **Only Markdown.** The sidebar is built from your folders
+- **Nothing to maintain.** GitHub builds the site when you push. With `@v0`, the theme updates at the next build
 
 ## Getting started
 
@@ -37,16 +51,17 @@ remote_theme: akilasatolu/tiny-md2docs@v0.6.1
 - Table of contents, previous and next links, dark mode, syntax highlighting, and a copy button for code
 - GitHub alerts, multiple languages, layouts for phones, and printing
 - Colors and fonts changed with CSS variables, and [extensions](https://akilasatolu.github.io/tiny-md2docs/guide/jekyll.html) such as `head-custom.html`
-- Runs on the standard GitHub Pages build. No workflow, npm, or extra plugins are needed
 - CSS and JS are 11 KB or less in total (gzip)
 
 ## Who it is for, and conditions
 
-For individuals, open-source, and library developers who want to publish docs from a public repository quickly, and for teams that want to put internal documentation together quickly.
+For side-project developers whose docs have stopped at the README, for open-source and library developers who want a proper site without spending time on it, and for teams that want to put internal documentation together quickly.
 
 - On GitHub Free, GitHub Pages works with public repositories. A private repository needs a plan such as GitHub Pro or Team
 - The published site is visible to everyone, even when the repository is private. To limit it to your organization, you need GitHub Enterprise Cloud and [private publishing](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)
 - The on-screen text is in English only
+
+Start by moving the text of your README to `docs/index.md`.
 
 ## Configuration and colors
 
