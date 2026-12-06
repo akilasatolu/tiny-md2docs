@@ -1,6 +1,22 @@
-# Markdown and one line of config make a docs site
+# Don't stop at the README. One line of config makes a docs site
 
 tm2d (tiny-md2docs) is a small Jekyll theme for GitHub Pages. Put Markdown files in `docs/`, write one line of config, and you get a documentation site with a sidebar and search. This site is built with the theme.
+
+## Why tm2d
+{: .no_toc }
+
+Many of us build things on the side, and the docs end at the README. Building a docs site takes effort, and there is no time to keep it up afterward.
+
+Still, what you built deserves to be understood, not just found.
+
+tm2d lets you publish docs with zero stress. It runs on GitHub Pages and its built-in Jekyll, so all you write is one line of config and Markdown.
+
+## Why it takes no effort
+{: .no_toc }
+
+- **One line of config.** Just `remote_theme`. No workflow, npm, or extra plugins
+- **Only Markdown.** The sidebar is built from your folders
+- **Nothing to maintain.** GitHub builds the site when you push. With `@v0`, the theme updates at the next build
 
 ## Publish in three steps
 {: .no_toc }
@@ -23,7 +39,7 @@ tm2d (tiny-md2docs) is a small Jekyll theme for GitHub Pages. Put Markdown files
 
 3. In the repository, open Settings → Pages and publish the `/docs` folder of a branch.
 
-For details, see [Install](getting-started/install.md). No workflow, npm, or extra plugins are needed.
+For details, see [Install](getting-started/install.md).
 
 ![A page made with tm2d: header with search, sidebar, body, and table of contents](assets/images/screenshot.png){: width="1200" height="630" }
 
@@ -45,7 +61,7 @@ See how pages look in [Markdown examples](guide/elements.md). To have an AI writ
 ## Who it is for
 {: .no_toc }
 
-- Individuals, open-source, and library developers who want to publish docs from a public repository without spending time on it
+- Side-project developers whose docs have stopped at the README, and open-source and library developers who want a proper site without spending time on it
 - Teams that want to put internal documentation together quickly. To show the site only to your organization, see the conditions below
 
 ## Before you start
@@ -55,3 +71,5 @@ See how pages look in [Markdown examples](guide/elements.md). To have an AI writ
 - The published site is visible to everyone, even when the repository is private. To limit it to your organization, you need GitHub Enterprise Cloud and [private publishing](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site)
 - The on-screen text of the theme (buttons, search box, and so on) is in English only
 - It runs on the standard GitHub Pages build, so custom plugins cannot be used
+
+Start by moving the text of your README to `docs/index.md`.
